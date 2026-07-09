@@ -1,6 +1,8 @@
 # Dabble — GitHub Pages mini-site
 
-This folder is the public, static GitHub Pages site for the **Dabble** mobile app (hobby-streaks; Android first, iOS later; India, 18+). It holds the landing page plus the legal/compliance pages that Google Play requires: `index.html`, `privacy.html`, `terms.html`, `delete-account.html`, `support.html`, and `ios.html`. It is plain HTML with inline CSS — no build step, no frameworks, no JavaScript dependencies.
+This folder is the public, static GitHub Pages site for the **Dabble** mobile app (hobby-streaks; Android first, iOS later; India, 18+). It holds the landing page plus the legal/compliance pages that Google Play requires: `index.html`, `privacy.html`, `terms.html`, `delete-account.html`, `support.html`, and `waitlist.html` (dark, app-themed combined Android+iOS waitlist; `ios.html` is a redirect to it kept for old links). Plain HTML with inline CSS/JS — no build step, no frameworks.
+
+The waitlist and deletion forms are custom-styled and submit to the existing Google Forms through the `dabble-forms` Cloudflare Worker relay (`../worker-forms/` — real success/failure), falling back to a direct `no-cors` POST to Google if the worker is unreachable. If the Google Form questions change, re-sync the `entry.*` IDs in `waitlist.html`, `delete-account.html`, and the worker.
 
 ## How to publish
 
@@ -17,11 +19,8 @@ Search-and-replace every one of these across all files before you submit any URL
 | --- | --- |
 | `{{SUPPORT_EMAIL}}` | Your support / grievance email address |
 | `{{GRIEVANCE_OFFICER_NAME}}` | The named Grievance Officer (a real person) |
-| `{{WAITLIST_FORM_URL}}` | The Google Form embed URL for the iOS waitlist |
-| `{{DELETION_FORM_URL}}` | The Google Form embed URL for account-deletion requests |
 | `{{EFFECTIVE_DATE}}` | The policy effective / last-updated date (used in privacy.html and terms.html) |
 
-For the Google Form iframe embeds, use the form's **embed URL** (the `.../viewform?embedded=true` variant), otherwise the iframe may not render.
 
 ## Google Play notes
 

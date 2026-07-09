@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Delete your account & data — Dabble</title>
 <meta name="description" content="How to delete your Dabble account and all associated data, either instantly in the app or by web request.">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0%25" stop-color="%23f6c877"/><stop offset="55%25" stop-color="%23f0a83c"/><stop offset="100%25" stop-color="%23ef6a4d"/></linearGradient></defs><path d="M12 3.5c.4 3-1.1 4.4-2.6 6C7.9 11 7 12.6 7 14.5a5 5 0 0 0 10 0c0-1.6-.6-3-1.6-4.3-.5 1-1.2 1.6-2 2 .3-2.8-.3-6.2-1.4-8.7z" fill="url(%23f)"/></svg>'>
 <style>
 :root{--gold:#b06f16;--gold-dark:#8f5910;--ink:#2b2320;--muted:#6b615b;--bg:#fffdf9;--card:#fff;--line:#ece4d8;}
 *{box-sizing:border-box;}
@@ -29,7 +30,22 @@ li{margin:.25rem 0;}
 .btn{display:inline-block;background:var(--gold);color:#fff;font-weight:700;padding:.7rem 1.2rem;border-radius:10px;margin:.3rem .4rem .3rem 0;}
 .btn:hover{background:var(--gold-dark);text-decoration:none;}
 .btn.secondary{background:#fff;color:var(--gold);border:1.5px solid var(--gold);}
-iframe{width:100%;height:640px;border:1px solid var(--line);border-radius:12px;margin-top:.6rem;}
+.dform label{display:block;font-weight:700;font-size:.92rem;margin:.9rem 0 .3rem;}
+.dform label small{font-weight:400;color:var(--muted);}
+.dform input[type=email],.dform textarea{width:100%;padding:.7rem .85rem;font:inherit;color:var(--ink);
+  background:#fffdf9;border:1.5px solid var(--line);border-radius:10px;outline:none;
+  transition:border-color .2s, box-shadow .2s;}
+.dform textarea{min-height:96px;resize:vertical;}
+.dform input:focus,.dform textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,111,22,.13);}
+.dform button.btn{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:1rem;}
+.dform button.btn:disabled{opacity:.6;cursor:wait;}
+.dform .err{display:none;margin:.7rem 0 0;padding:.6rem .85rem;border-radius:8px;font-size:.93rem;font-weight:600;
+  color:#8a2f18;background:#fdeae4;border:1px solid #f2c4b5;}
+.dform .err.show{display:block;}
+.dform .hp{position:absolute;left:-6000px;top:-6000px;}
+.dsuccess{display:none;background:#f3f9ec;border:1px solid #d5e8c0;border-radius:12px;padding:1rem 1.1rem;margin-top:.8rem;}
+.dsuccess.show{display:block;}
+.dsuccess strong{color:#3e6b1c;}
 footer{border-top:1px solid var(--line);background:#fff;}
 footer .wrap{max-width:820px;margin:0 auto;padding:1.3rem 1.1rem;color:var(--muted);font-size:.88rem;display:flex;flex-wrap:wrap;gap:.4rem 1rem;justify-content:space-between;}
 footer a{color:var(--muted);}
@@ -45,7 +61,7 @@ footer a{color:var(--muted);}
       <a href="terms.html">Terms</a>
       <a href="support.html">Support</a>
       <a href="delete-account.html">Delete account</a>
-      <a href="ios.html">iOS</a>
+      <a href="waitlist.html">Waitlist</a>
     </nav>
   </div>
 </header>
@@ -71,12 +87,23 @@ footer a{color:var(--muted);}
 
   <div class="card">
     <strong>Deletion request form</strong>
-    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdUZWz4drok62ZbdoRhxuz5KuXpcFvlT8a-nxcoyVwPDFDtig/viewform?embedded=true" title="Dabble account deletion request form" loading="lazy">Loading form&hellip;</iframe>
+    <form class="dform" id="dform" novalidate>
+      <input class="hp" type="text" name="website" id="dhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="demail">Email address of your Dabble account</label>
+      <input type="email" id="demail" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+      <label for="dnote">Anything we should know? <small>(optional)</small></label>
+      <textarea id="dnote" maxlength="1000" placeholder="e.g. I no longer have access to the app"></textarea>
+      <div class="err" id="derr" role="alert"></div>
+      <p style="margin:1rem 0 0;">
+        <button class="btn" type="submit" id="dsubmit">Submit deletion request</button>
+        <a class="btn secondary" href="mailto:dabble.aid@gmail.com?subject=Delete%20my%20Dabble%20account">Email us instead</a>
+      </p>
+    </form>
+    <div class="dsuccess" id="dsuccess" aria-live="polite">
+      <strong>Request received.</strong> We'll verify it against the email address on the account and complete the deletion within <strong>7 days</strong>. You'll get a confirmation email once it's done.
+    </div>
     <p style="margin:.8rem 0 0;">Prefer email? Write to <a href="mailto:dabble.aid@gmail.com?subject=Delete%20my%20Dabble%20account">dabble.aid@gmail.com</a> from the email address on your account, with the subject "Delete my Dabble account".</p>
-    <p style="margin:.6rem 0 0;">
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdUZWz4drok62ZbdoRhxuz5KuXpcFvlT8a-nxcoyVwPDFDtig/viewform?embedded=true" target="_blank" rel="noopener">Open the form</a>
-      <a class="btn secondary" href="mailto:dabble.aid@gmail.com?subject=Delete%20my%20Dabble%20account">Email us instead</a>
-    </p>
+    <noscript><p style="margin:.6rem 0 0;">JavaScript is off, but you can still <a href="https://docs.google.com/forms/d/e/1FAIpQLSdUZWz4drok62ZbdoRhxuz5KuXpcFvlT8a-nxcoyVwPDFDtig/viewform" rel="noopener">open the deletion request form</a>.</p></noscript>
   </div>
 
   <h2>How we verify and how long it takes</h2>
@@ -100,5 +127,73 @@ footer a{color:var(--muted);}
     </span>
   </div>
 </footer>
+
+<script>
+(function(){
+  'use strict';
+  /* Relay worker (worker-forms/) — real success/failure; empty string = direct-to-Google only. */
+  var WORKER_URL = 'https://dabble-forms.harshhddholakia.workers.dev';
+  var GOOGLE_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSdUZWz4drok62ZbdoRhxuz5KuXpcFvlT8a-nxcoyVwPDFDtig/formResponse';
+  var ENTRY_EMAIL = 'entry.1026893758', ENTRY_NOTE = 'entry.824825064';
+
+  var $ = function(id){ return document.getElementById(id); };
+  var btn = $('dsubmit'), err = $('derr');
+
+  function fail(msg){ err.textContent = msg; err.classList.add('show'); }
+  function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+  function fetchTimeout(url, opts, ms){
+    if (typeof AbortController === 'undefined') return fetch(url, opts);
+    var c = new AbortController();
+    opts.signal = c.signal;
+    var t = setTimeout(function(){ c.abort(); }, ms || 6000);
+    return fetch(url, opts).finally(function(){ clearTimeout(t); });
+  }
+  function submitDirect(em, note){
+    var body = new URLSearchParams();
+    body.append(ENTRY_EMAIL, em);
+    if (note) body.append(ENTRY_NOTE, note);
+    return fetchTimeout(GOOGLE_ACTION, { method: 'POST', mode: 'no-cors', body: body }, 8000);
+  }
+  function submitViaWorker(em, note){
+    return fetchTimeout(WORKER_URL + '/delete', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: em, note: note, hp: $('dhp').value })
+    }, 6000).then(function(r){
+      if (r.ok) return true;
+      if (r.status >= 400 && r.status < 500) {
+        return r.json().catch(function(){ return null; }).then(function(j){
+          var e = new Error((j && j.error) || 'Please check your details and try again.');
+          e.userFacing = true; throw e;
+        });
+      }
+      throw new Error('relay 5xx');
+    });
+  }
+  function done(){
+    $('dform').style.display = 'none';
+    $('dsuccess').classList.add('show');
+  }
+
+  $('dform').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    err.classList.remove('show');
+    var em = $('demail').value.trim();
+    var note = $('dnote').value.trim();
+    if (!validEmail(em)) { fail('That email doesn’t look right — please enter the address on your Dabble account.'); $('demail').focus(); return; }
+    if ($('dhp').value) { done(); return; } /* bot: pretend success */
+
+    btn.disabled = true; btn.textContent = 'Submitting…';
+    var p = WORKER_URL
+      ? submitViaWorker(em, note).catch(function(e){ if (e.userFacing) throw e; return submitDirect(em, note); })
+      : submitDirect(em, note);
+
+    p.then(done).catch(function(e){
+      btn.disabled = false; btn.textContent = 'Submit deletion request';
+      fail(e.userFacing ? e.message : 'Couldn’t send the request — check your connection and try again, or use the email option below.');
+    });
+  });
+})();
+</script>
 </body>
 </html>
